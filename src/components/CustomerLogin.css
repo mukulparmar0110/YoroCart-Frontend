@@ -1,0 +1,395 @@
+/* ============================================================
+   YORO CUSTOMER AUTH
+   ============================================================ */
+
+.yoro-auth-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 5000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(20, 20, 20, 0.58);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  animation: yoroAuthFadeIn 0.2s ease;
+}
+
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+
+.yoro-auth-modal {
+  position: relative;
+
+  width: min(510px, 100%);
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 48px 46px 42px;
+
+  background: #f7f6f2;
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.28);
+
+  animation: yoroAuthModalIn 0.3s ease;
+}
+
+
+/* ============================================================
+   CLOSE
+   ============================================================ */
+
+.yoro-auth-close {
+  position: absolute;
+
+  top: 22px;
+  right: 22px;
+
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #d5d3cd;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #171717;
+
+  font-size: 28px;
+  font-weight: 400;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.yoro-auth-close:hover {
+  background: #e9e7e1;
+  transform: rotate(5deg);
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.yoro-auth-eyebrow {
+  margin-bottom: 18px;
+
+  color: #ff5a36;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+}
+
+.yoro-auth-modal h2 {
+  margin: 0;
+
+  color: #171717;
+
+  font-size: 52px;
+  line-height: 0.92;
+
+  letter-spacing: -0.055em;
+}
+
+.yoro-auth-description {
+  margin: 22px 0 28px;
+
+  color: #66635e;
+
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+.yoro-auth-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.yoro-auth-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.yoro-auth-field label {
+  color: #242424;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+}
+
+.yoro-auth-field input {
+  width: 100%;
+  box-sizing: border-box;
+
+  min-height: 48px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #d0cec8;
+  border-radius: 10px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #171717;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.yoro-auth-field input::placeholder {
+  color: #9b9994;
+}
+
+.yoro-auth-field input:focus {
+  border-color: #171717;
+
+  box-shadow:
+    0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+
+/* ============================================================
+   SUBMIT BUTTON
+   ============================================================ */
+
+.yoro-auth-submit {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  margin-top: 4px;
+
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #171717;
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.yoro-auth-submit span {
+  font-size: 18px;
+}
+
+.yoro-auth-submit:hover:not(:disabled) {
+  background: #ff5a36;
+
+  transform: translateY(-2px);
+}
+
+.yoro-auth-submit:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   ERROR / SUCCESS
+   ============================================================ */
+
+.yoro-auth-error,
+.yoro-auth-success {
+  padding: 11px 13px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.yoro-auth-error {
+  background: #fff0ed;
+
+  color: #c03920;
+
+  border: 1px solid #ffd3c9;
+}
+
+.yoro-auth-success {
+  background: #edf8ef;
+
+  color: #26733a;
+
+  border: 1px solid #c9e8d0;
+}
+
+
+/* ============================================================
+   SWITCH LOGIN / SIGNUP
+   ============================================================ */
+
+.yoro-auth-switch {
+  margin-top: 28px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid #dedcd6;
+}
+
+.yoro-auth-switch strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #171717;
+
+  font-size: 13px;
+}
+
+.yoro-auth-switch button {
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ff5a36;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.yoro-auth-switch button:hover {
+  text-decoration: underline;
+}
+
+.yoro-auth-switch p {
+  margin: 7px 0 0;
+
+  color: #77736d;
+
+  font-size: 12px;
+}
+
+
+/* ============================================================
+   SIGNUP FORM
+   ============================================================ */
+
+.yoro-signup-form {
+  gap: 13px;
+}
+
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes yoroAuthFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes yoroAuthModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .yoro-auth-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .yoro-auth-modal {
+    width: 100%;
+
+    max-height: 94vh;
+
+    padding: 38px 24px 30px;
+
+    border-radius: 26px 26px 18px 18px;
+  }
+
+  .yoro-auth-modal h2 {
+    font-size: 44px;
+  }
+
+  .yoro-auth-close {
+    top: 16px;
+    right: 16px;
+
+    width: 42px;
+    height: 42px;
+  }
+}
